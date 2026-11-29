@@ -1,6 +1,6 @@
 # Local Agent Studio
 
-**Local Agent Studio** is a local-first AI coding and multi-agent desktop application for Windows. It runs local LLMs natively across multiple GPUs and NPUs, coordinates isolated parallel child agents in separate Git worktrees, and drastically reduces cloud API token consumption through structured handoffs and instant repository indexing.
+**Local Agent Studio** is a local-first AI coding and multi-agent desktop application for Windows. It runs local LLMs natively across multiple GPUs and NPUs, coordinates isolated parallel child agents in separate Git worktrees, and cuts cloud API token usage through structured handoffs, hybrid local-GPU offload, and instant repository indexing.
 
 > **Compiled Distribution Repository**
 > This repository hosts official compiled Windows installers, release metadata (`latest.json`), documentation, and reproducible benchmarks for **Local Agent Studio**. Download the latest installer from the [Releases](https://github.com/kj1-bit/local-agent-studio/releases) page.
@@ -9,7 +9,7 @@
 
 ## Key Capabilities
 
-- **Zero-Prerequisite Windows Installer:** Single lightweight Windows x64 installer (~33 MB) with no Node.js, Python, `uv`, or Docker required. Built-in updater checks for app and local compute runtime updates automatically without API rate limits.
+- **Zero-Prerequisite Windows Installer:** Single lightweight Windows x64 installer (32.6 MiB) with no Node.js, Python, `uv`, or Docker required. Built-in updater checks for app and local compute runtime updates automatically without API rate limits.
 - **Native Multi-GPU & NPU Local Inference:** Automatically detects integrated and discrete GPUs (Vulkan, AMD ROCm/HIP, NVIDIA CUDA) and Intel NPU (OpenVINO), with per-GPU memory guardrails, VRAM/shared-memory watchdog, concurrency auto-benchmarking, and per-GPU child context caps.
 - **LM Studio Companion Integration:** One-click LM Studio installer in **Settings → General** with automatic GGUF model discovery from your LM Studio downloads folder.
 - **Parent / Child Agent Isolation:** The parent coordinator manages project intent while child agents execute bounded coding tasks inside isolated Git worktrees and branches. Raw child transcripts and noisy tool output stay inspectable without polluting the parent context window.
@@ -19,27 +19,98 @@
 
 ---
 
+## Benchmarks
+
+All numbers below were measured on real Windows 11 x64 hardware using the actual Local Agent Studio engine and managed `llama.cpp` (`vulkan-b12847`) runtime—no synthetic estimates or mocked token counts.
+
+### 1. Local GPU Prefill & Generation Speedup
+
+Comparing unoptimized baseline flags (`-fa off`, FP16 KV cache, `-b 512 -ub 256`, mmap) against **Local Agent Studio Tuned** defaults (`-fa on`, `q8_0` KV cache, `-b 2048 -ub 512`, `--load-mode none`) on an **AMD Radeon RX 9070 XT (16 GB VRAM)** running **`Ministral-3-14B-Reasoning-2512-Q4_K_M` (7.7 GB, Vulkan `b12847`)**:
+
+| Prompt Context Size | Metric | Baseline (Unoptimized) | Local Agent Studio Tuned | Speedup |
+| :--- | :--- | ---: | ---: | ---: |
+| **~3.1k tokens** (+200 gen) | Prefill (`pp`) | 2,021.9 tok/s | **2,101.1 tok/s** | +3.9% |
+| **~3.1k tokens** (+200 gen) | Generation (`tg`) | 53.7 tok/s | **59.4 tok/s** | **+10.6%** |
+| **~3.1k tokens** (+200 gen) | End-to-end wall time | 5.29 s | **4.87 s** | -7.9% |
+| **~12.3k tokens** (+200 gen) | Prefill (`pp`) | 1,336.6 tok/s | **2,013.6 tok/s** | **+50.7% (1.51x)** |
+| **~12.3k tokens** (+200 gen) | Generation (`tg`) | 42.6 tok/s | **52.9 tok/s** | **+24.2% (1.24x)** |
+| **~12.3k tokens** (+200 gen) | End-to-end wall time | 14.05 s | **10.02 s** | **-28.7%** |
+
+*Additional measured single-slot baselines with Studio tuning (`vulkan-b12847`): `Gemma-4-26B-A4B-it-QAT Q4_0` on RX 9070 XT achieved **43.7 tok/s** gen at 3.4k tokens and **42.6 tok/s** gen at 13.5k tokens (`343.8 tok/s` prefill); `Qwen3.6-35B-A3B Q4_K_M` (19.7 GB MoE) on Intel Arc 140T unified memory achieved **289.3 tok/s** prefill / **17.9 tok/s** gen at 3.3k tokens.*
+
+---
+
+### 2. Multi-Slot Parallel Agent Scaling (Single GPU)
+
+Running concurrent coding-agent requests (~3.2k prompt tokens + 200 generated tokens each) on **AMD Radeon RX 9070 XT** (`Ministral-3-14B-Reasoning Q4_K_M`, Studio Tuned):
+
+| Concurrent Agents | Per-Slot Decode | Combined Decode Throughput | Wall Time (All Agents) | vs. Sequential Wall Time |
+| :--- | ---: | ---: | ---: | ---: |
+| **1 Agent (`-np 1`)** | 59.4 tok/s | 59.4 tok/s | 4.87 s *(19.48 s for 4)* | 1.00x (baseline) |
+| **2 Parallel (`-np 2`)** | 46.8 tok/s | **93.6 tok/s** | **6.69 s** *(vs. 9.74 s)* | **1.46x faster** |
+| **4 Parallel (`-np 4`)** | 33.4 tok/s | **133.6 tok/s** | **10.91 s** *(vs. 19.48 s)* | **1.79x faster** |
+
+---
+
+### 3. Heterogeneous Dual-GPU Parallel Routing
+
+Running a real **Parent + 2 Coding Children** wave (~3.1k prompt + 250 generated tokens per task):
+- **GPU 0 (`Intel Arc 140T`, 48 GB unified):** `Qwen3.6-35B-A3B-Q4_K_M` (19.7 GB MoE — Parent Coordinator)
+- **GPU 1 (`AMD Radeon RX 9070 XT`, 16 GB VRAM):** `Ministral-3-14B-Reasoning-Q4_K_M` (7.7 GB, `-np 2` — 2 Simultaneous Coding Children)
+
+| Execution Mode | Combined Decode Throughput | Total Wall-Clock Time (3 Tasks) | Speedup |
+| :--- | ---: | ---: | ---: |
+| **Single-GPU Sequential** (all 3 queued on Arc 140T) | 18.8 tok/s | 69.14 s | 1.00x |
+| **Local Agent Studio Dual-GPU Wave** (Arc 140T + RX 9070 XT parallel) | **113.4 tok/s** | **23.82 s** | **2.90x faster (-65.5%)** |
+
+---
+
+### 4. Cloud Provider Token & Cost Savings
+
+Measured across a **4-task consecutive coding & unit-test session** (Billing, Inventory, Reporting, and Auth bug-fixes with real `node --test` verification and Git commits; **100% tests passing** in both runs):
+
+- **Baseline (Monolithic Single-Context Cloud):** `gemini-flash-latest` handles all 4 tasks in one growing chat context.
+- **Local Agent Studio Hybrid:** `gemini-flash-latest` acts as the Parent Coordinator while 4 isolated Git worktree child sessions execute all file reads, edits, and test loops locally on an **RX 9070 XT** (`Devstral-Small-2-24B-Instruct Q4_K_M`, `$0.00` API cost).
+
+| Metric (4 Consecutive Coding Tasks) | Monolithic Cloud Baseline | Local Agent Studio Hybrid (Cloud Parent + Local GPU Child) | Savings |
+| :--- | ---: | ---: | ---: |
+| **All Unit Tests Pass** | Pass (4/4) | **Pass (4/4)** | Equal quality |
+| **Paid Cloud Turns** | 42 turns | **24 turns** *(6 per task)* | **-42.9%** |
+| **Paid Cloud Input (Prompt) Tokens** | 389,315 | **172,769** | **-55.6%** |
+| **Paid Cloud Output (Completion) Tokens** | 2,676 | **1,518** | **-43.3%** |
+| **Total Paid Cloud Tokens** | 391,991 | **174,287** | **-55.5%** |
+| **Local GPU Child Offload (`$0.00` Cloud Cost)** | 0 | 94,118 prompt / 3,276 completion *(4 isolated worktrees)* | Offloaded locally |
+
+> **Why savings compound on longer sessions:** On Task 1 alone, Hybrid mode reduced paid cloud prompt tokens by **67.0%** (`81,285` → `26,802`). Even in **100% Cloud mode** (without a local GPU), a separate 2-module test showed Parent Coordinator context tokens dropped **44.7%** (`78,549` → `43,440`) because raw child file reads and test logs remain isolated inside child worktrees and never pollute the parent window.
+
+---
+
+### 5. App Footprint & Project Brain Indexing Speed
+
+| Metric | Measured Result |
+| :--- | :--- |
+| **Windows x64 NSIS Installer Size** | **32.61 MiB** (zero Node.js, Python, `uv`, or Docker prerequisites) |
+| **Idle Desktop Memory (`las-desktop.exe`)** | **40.5 MB RAM** (`0` background `llama-server` processes) |
+| **Backend Cold Start to `/api/health`** | **199 ms** |
+| **Project Brain Indexing (25 files, 162 symbols)** | **119–125 ms** |
+| **Project Brain Indexing (74 files, 588 symbols, 10 subsystems)** | **115.7–128 ms** (warm) / **589 ms** (cold) |
+
+---
+
+### Benchmark Methodology & Hardware
+
+- **Test Machine:** Windows 11 x64, Intel Core Ultra 9 285H, 64 GB system RAM, Intel Arc 140T iGPU (48,085 MiB Vulkan unified), AMD Radeon RX 9070 XT (16,304 MiB Vulkan dedicated VRAM).
+- **Local Runtime:** Managed `llama.cpp` Vulkan build `b12847` (`cache_prompt: false` on all local throughput benchmarks so prefill numbers reflect true cold prompt processing rather than KV cache hits).
+- **Cloud Provider & Pricing Relevance:** All cloud token counts are exact API-reported `usage.prompt_tokens` and `usage.completion_tokens` recorded by Local Agent Studio's SQLite store. Actual dollar savings scale linearly with your chosen provider's per-million token rates.
+
+---
+
 ## Quick Start (Windows 11 / 10 x64)
 
 1. Download `Local Agent Studio_<version>_x64-setup.exe` from [Releases](https://github.com/kj1-bit/local-agent-studio/releases).
 2. Run the installer (installs per-user under `%LOCALAPPDATA%\Local Agent Studio\`; mutable settings, chats, encrypted keys, and Git worktrees stay safely under `%APPDATA%\Local Agent Studio\`).
 3. Open **Settings → General** to install/update your local compute runtimes (Vulkan, ROCm, CUDA, or Intel NPU) and optionally install **LM Studio** for easy GGUF model downloads.
 4. Open **Settings → External & Cloud APIs** if you also want to connect cloud providers.
-
----
-
-## Benchmarks
-
-> **Status:** Reproducible benchmark harness and real measured results (local Vulkan/ROCm prefill & generation `tok/s`, multi-GPU parallel throughput, cloud provider input-token & cost savings via Parent/Child isolation + Project Brain, and idle RAM/startup footprint) are being captured and will be published here alongside the first public release.
-
-### Planned Benchmark Suite
-
-| Category | What Is Measured | Comparison |
-| :--- | :--- | :--- |
-| **Local Prefill & Generation** | Prompt processing (`pp tok/s`) & token generation (`tg tok/s`) at `8k`, `32k`, `64k`, `256k` context | Vulkan vs. ROCm native tuned `llama-server` |
-| **Parallel Multi-Agent Scaling** | Combined generation throughput across `1`, `2`, `4` concurrent slots + dual-GPU routing | Single-slot vs. auto-tuned multi-slot & multi-GPU |
-| **Cloud Provider Token Savings** | Total input/output tokens, wall-clock time, and estimated API cost on a multi-file coding task | Single-context baseline vs. Parent/Child + Project Brain vs. Cloud Parent + Local GPU Child |
-| **App Footprint & Indexing** | Idle RAM, installer size, startup time, and Project Brain repository indexing latency | Native desktop app footprint |
 
 ---
 
