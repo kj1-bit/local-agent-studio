@@ -1,0 +1,9 @@
+{
+  "version": "0.8.17",
+  "release_url": "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.17",
+  "download_url": "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.17/Local.Agent.Studio_0.8.17_x64-setup.exe",
+  "asset_name": "Local.Agent.Studio_0.8.17_x64-setup.exe",
+  "asset_size_mb": 33.17,
+  "published_at": "2026-11-30T05:09:29Z",
+  "release_notes": "First public compiled Windows x64 release of Local Agent Studio (v0.8.17): native multi-GPU & Intel AI Boost NPU inference (Qwen3-8B, Whisper STT, Kokoro TTS, BGE embeddings), On-Demand NPU loading with idle auto-unload, embedded release-synced app help tool (lookup_app_help), permission-based redacted crash & bug reporting, Project Brain code graph, and full v0.8.17 security, reliability, and UI/UX hardening."
+}
