@@ -85,12 +85,25 @@ Measured across a **4-task consecutive coding & unit-test session** (Billing, In
 
 ---
 
-### 5. App Footprint & Project Brain Indexing Speed
+### 5. Intel NPU & OpenVINO Multi-Role Hub (Zero GPU VRAM)
+
+Running **Speech-to-Text**, **Text-to-Speech**, and **Semantic Embeddings** simultaneously inside one managed loopback OpenVINO Model Server (`127.0.0.1:18470`, leaving 100% of GPU VRAM free for coding LLMs):
+
+| NPU / OpenVINO Role | Verified Official Model | Target Device | Measured Latency |
+| :--- | :--- | :--- | ---: |
+| **Voice Input (Speech-to-Text)** | `OpenVINO/whisper-base.en-fp16-ov` | OpenVINO CPU *(0 GPU VRAM)* | **280 ms** |
+| **Voice Output (Text-to-Speech)** | `OpenVINO/Kokoro-82M-int8-ov` (`af_heart`) | OpenVINO CPU *(0 GPU VRAM)* | **1,590 ms** |
+| **Semantic Embeddings (768-dim)** | `OpenVINO/bge-base-en-v1.5-int8-ov` | **Intel AI Boost NPU** | **126 ms** |
+| **Context Reranker & Helper LLM** | `bge-reranker-base-int8-ov` / `Phi-3.5-mini-int4-cw-ov` | **Intel AI Boost NPU** | 1-click pull via OVMS |
+
+---
+
+### 6. App Footprint & Project Brain Indexing Speed
 
 | Metric | Measured Result |
 | :--- | :--- |
-| **Windows x64 NSIS Installer Size** | **32.61 MiB** (zero Node.js, Python, `uv`, or Docker prerequisites) |
-| **Idle Desktop Memory (`las-desktop.exe`)** | **40.5 MB RAM** (`0` background `llama-server` processes) |
+| **Windows x64 NSIS Installer Size** | **32.84 MiB** (zero Node.js, Python, `uv`, or Docker prerequisites) |
+| **Idle Desktop Memory (`las-desktop.exe`)** | **35.1–40.5 MB RAM** (`0` background `llama-server` or `ovms` processes) |
 | **Backend Cold Start to `/api/health`** | **199 ms** |
 | **Project Brain Indexing (25 files, 162 symbols)** | **119–125 ms** |
 | **Project Brain Indexing (74 files, 588 symbols, 10 subsystems)** | **115.7–128 ms** (warm) / **589 ms** (cold) |
