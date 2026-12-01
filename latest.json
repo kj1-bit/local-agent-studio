@@ -1,9 +1,9 @@
 {
-  "version": "0.8.21",
-  "release_url": "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.21",
-  "download_url": "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.21/Local.Agent.Studio_0.8.21_x64-setup.exe",
-  "asset_name": "Local.Agent.Studio_0.8.21_x64-setup.exe",
+  "version": "0.8.22",
+  "release_url": "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.22",
+  "download_url": "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.22/Local.Agent.Studio_0.8.22_x64-setup.exe",
+  "asset_name": "Local.Agent.Studio_0.8.22_x64-setup.exe",
   "asset_size_mb": 33.67,
-  "published_at": "2026-12-01T04:05:00Z",
-  "release_notes": "Local Agent Studio v0.8.21: Dual-route sign-in across Desktop (Local Host), Desktop (Connect to Remote PC), and Web/Mobile browsers — users can now create password-protected Local Accounts (salted 210k-iteration PBKDF2-HMAC-SHA256 stored encrypted via Windows DPAPI with brute-force rate limiting) and sign in with Username & Password alongside GitHub OAuth Device Flow and 1-Tap QR pairing, plus full account management (create, reset password, delete) in Settings -> Users & Devices and updated v0.8.21 assistant help docs."
+  "published_at": "2026-12-01T04:31:00Z",
+  "release_notes": "Local Agent Studio v0.8.22: Unified 2-option login screen everywhere (1. Sign in with GitHub, 2. Sign in with Local Account) across fresh app installs, signed-out desktop apps, and web/mobile browsers; optional app-only Host URL handshake input backed by a 1-click copyable Host Connection URL (zero secrets) in Settings -> Users & Devices; automatic remote session revocation when resetting a Local Account password or deleting a Local Account; and updated v0.8.22 assistant help docs."
 }
