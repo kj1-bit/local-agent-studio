@@ -1,9 +1,9 @@
 {
-  "version": "0.8.18",
-  "release_url": "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.18",
-  "download_url": "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.18/Local.Agent.Studio_0.8.18_x64-setup.exe",
-  "asset_name": "Local.Agent.Studio_0.8.18_x64-setup.exe",
-  "asset_size_mb": 33.24,
-  "published_at": "2026-12-01T02:45:00Z",
-  "release_notes": "Local Agent Studio v0.8.18: built-in GitHub remote sign-in (Device Flow) and 1-tap scannable QR pairing in Settings -> Users & Devices, 30-day rolling DPAPI-encrypted persistent remote browser sessions, responsive mobile web UI with live offline/reconnecting banner and graceful host shutdown, per-conversation Queued Messages (inline edit/delete/auto-drain) with hardened Stop cancellation, Trusted Custom Domains allowlist, deleted-chat cross-device sync guards, and updated release-synced assistant help docs (lookup_app_help)."
+  "version": "0.8.19",
+  "release_url": "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.19",
+  "download_url": "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.19/Local.Agent.Studio_0.8.19_x64-setup.exe",
+  "asset_name": "Local.Agent.Studio_0.8.19_x64-setup.exe",
+  "asset_size_mb": 33.34,
+  "published_at": "2026-12-01T03:27:00Z",
+  "release_notes": "Local Agent Studio v0.8.19: explicit Desktop App Sign-In screen on first launch (never auto-signed-in from GitHub CLI or Windows USERNAME) using built-in GitHub Device Flow or explicit Offline Local Profile, plus Connect-to-Remote-PC mode to pair a secondary Windows desktop app directly to another host PC via Host URL, pasted 1-Tap Pairing Link, GitHub login, or 6-digit code with DPAPI-encrypted 30-day sessions, live SSE relay, offline/reconnecting banner, sidebar Sign Out / Switch Host, and updated v0.8.19 assistant help docs."
 }
