@@ -1,9 +1,9 @@
 {
-  "version": "0.8.27",
-  "release_url": "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.27",
-  "download_url": "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.27/Local.Agent.Studio_0.8.27_x64-setup.exe",
-  "asset_name": "Local.Agent.Studio_0.8.27_x64-setup.exe",
+  "version": "0.8.28",
+  "release_url": "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.28",
+  "download_url": "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.28/Local.Agent.Studio_0.8.28_x64-setup.exe",
+  "asset_name": "Local.Agent.Studio_0.8.28_x64-setup.exe",
   "asset_size_mb": 34.19,
-  "published_at": "2026-12-01T21:01:00Z",
-  "release_notes": "Local Agent Studio v0.8.27: End-to-end security, reliability, performance, and cross-surface UI/UX hardening pass verified by two rounds of independent audits. Cuts initial frontend JS bundle by 75% (575.7 kB -> 143.4 kB entry chunk with 12 lazy-loaded views/tabs), eliminates cold-start blocking probes and theme flash, removes 1,344 lines of dead 3D canvas code and 32 unused npm packages, hardens per-request RBAC/SSRF/NTFS-junction/UNC/updater-SHA256/HTTP-smuggling defenses, fixes Windows pipe deadlocks and composer draft/queue/mobile-Safari races, and enforces full Desktop/Web/Mobile parity."
+  "published_at": "2026-12-01T23:43:00Z",
+  "release_notes": "Local Agent Studio v0.8.28: Fixes Remote PC Desktop Client app updates so Settings -> General -> Updates displays and installs updates for This PC and the Connected Host PC separately (instead of checking/updating only the Host PC), syncs Keep Me Up To Date locally on Remote PC clients, adds a clickable top-left version mismatch badge when a Remote PC client is behind its Host PC, and cleans stale hashed frontend assets during in-place NSIS upgrades."
 }
