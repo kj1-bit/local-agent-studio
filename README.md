@@ -9,15 +9,16 @@
 
 ## Key Capabilities
 
-- **Zero-Prerequisite Windows Installer:** Single lightweight Windows x64 installer (33.17 MiB) with no Node.js, Python, `uv`, or Docker required. Built-in updater checks for app and local compute runtime updates automatically (with configurable Stable/Latest runtime update cadence) without API rate limits.
+- **Zero-Prerequisite Windows Installer:** Single lightweight Windows x64 installer (33.24 MiB) with no Node.js, Python, `uv`, or Docker required. Built-in updater checks for app and local compute runtime updates automatically (with configurable Stable/Latest runtime update cadence) without API rate limits.
 - **Native Multi-GPU & Intel AI Boost NPU Local Inference:** Automatically detects integrated and discrete GPUs (Vulkan, AMD ROCm/HIP, NVIDIA CUDA) and Intel NPU (OpenVINO), with per-GPU memory guardrails, VRAM/shared-memory watchdog, concurrency auto-benchmarking, per-GPU child context caps, and **On-Demand NPU Loading with Idle Auto-Unload**.
 - **Built-In Release-Synced Assistant Help (`lookup_app_help`):** Chat models—including local NPU `Qwen3-8B`—can look up exact, version-matched instructions and troubleshooting steps from an embedded manual on demand without bloating their context window.
+- **Queued Messages & Hardened Stop Cancellation:** Send follow-up prompts while a model is replying to queue them per conversation (edit inline, delete, clear all, send now when paused after Stop, or auto-drain on warm KV cache), backed by instant multi-run Stop cancellation and cross-device active-run sync.
 - **LM Studio Companion Integration:** One-click LM Studio installer in **Settings → General** with automatic GGUF model discovery from your LM Studio downloads folder.
 - **Parent / Child Agent Isolation:** The parent coordinator manages project intent while child agents execute bounded coding tasks inside isolated Git worktrees and branches. Raw child transcripts and noisy tool output stay inspectable without polluting the parent context window.
 - **Project Brain Code Graph:** Instant local symbol, import, and subsystem indexing (SQLite FTS5) with optional NPU semantic embeddings so agents jump straight to relevant code instead of reading entire repositories.
 - **Cloud & Hybrid Providers:** Connect OpenAI, Anthropic, Gemini, OpenRouter, Ollama, LM Studio, or any OpenAI-compatible endpoint—with Windows DPAPI encryption for API keys at rest. Mix a cloud planner with local GPU coding children to cut API bills.
 - **Permission-Based Crash & Bug Reporting:** Captures local diagnostics with automatic redaction of user paths, tokens, and API keys; nothing is ever sent automatically without your review and click.
-- **Secure Optional LAN / Tailscale Access:** Disabled by default. Pair phones, tablets, or secondary PCs with single-use 3-minute codes (zero permanent keys in QR codes), view all connected devices in **Settings → Users & Devices**, and instantly **Kick from App** to revoke active sessions and streams.
+- **Secure Optional LAN / Tailscale Remote Access & Mobile Web UI:** Disabled by default. Configure **Trusted Custom Domains** in **Settings → Memory & Network**, then enable built-in **Sign in with GitHub** (deny-by-default username allowlist) or generate scannable single-use 3-minute **1-Tap QR Pairing** codes in **Settings → Users & Devices**. Verified remote sessions persist encrypted via Windows DPAPI for 30 days (rolling), mobile browsers adapt automatically with a live offline/reconnecting banner, and **Kick from App** terminates active remote sessions and streams immediately.
 
 ---
 
@@ -104,7 +105,7 @@ Running **Speech-to-Text**, **Text-to-Speech**, and **Semantic Embeddings** simu
 
 | Metric | Measured Result |
 | :--- | :--- |
-| **Windows x64 NSIS Installer Size** | **33.17 MiB** (zero Node.js, Python, `uv`, or Docker prerequisites) |
+| **Windows x64 NSIS Installer Size** | **33.24 MiB** (zero Node.js, Python, `uv`, or Docker prerequisites) |
 | **Idle Desktop Memory (`las-desktop.exe`)** | **35.1–40.5 MB RAM** (`0` background `llama-server` or `ovms` processes) |
 | **Backend Cold Start to `/api/health`** | **199 ms** |
 | **Project Brain Indexing (25 files, 162 symbols)** | **119–125 ms** |
