@@ -1,9 +1,9 @@
 {
-  "version": "0.8.26",
-  "release_url": "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.26",
-  "download_url": "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.26/Local.Agent.Studio_0.8.26_x64-setup.exe",
-  "asset_name": "Local.Agent.Studio_0.8.26_x64-setup.exe",
-  "asset_size_mb": 33.85,
-  "published_at": "2026-12-01T13:58:00Z",
-  "release_notes": "Local Agent Studio v0.8.26: Adds a 1-click 'Connect to Another Host PC...' / 'Disconnect / Switch Host' card at the top of Settings -> Users & Devices so a PC already signed in locally can easily switch to connect to your main Host PC without losing local data, plus crystal-clear first-PC vs pairing instructions and dynamic Host button labels on the Desktop login screen."
+  "version": "0.8.27",
+  "release_url": "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.27",
+  "download_url": "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.27/Local.Agent.Studio_0.8.27_x64-setup.exe",
+  "asset_name": "Local.Agent.Studio_0.8.27_x64-setup.exe",
+  "asset_size_mb": 34.19,
+  "published_at": "2026-12-01T21:01:00Z",
+  "release_notes": "Local Agent Studio v0.8.27: End-to-end security, reliability, performance, and cross-surface UI/UX hardening pass verified by two rounds of independent audits. Cuts initial frontend JS bundle by 75% (575.7 kB -> 143.4 kB entry chunk with 12 lazy-loaded views/tabs), eliminates cold-start blocking probes and theme flash, removes 1,344 lines of dead 3D canvas code and 32 unused npm packages, hardens per-request RBAC/SSRF/NTFS-junction/UNC/updater-SHA256/HTTP-smuggling defenses, fixes Windows pipe deadlocks and composer draft/queue/mobile-Safari races, and enforces full Desktop/Web/Mobile parity."
 }
