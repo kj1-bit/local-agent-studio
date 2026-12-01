@@ -1,9 +1,9 @@
 {
-  "version": "0.8.20",
-  "release_url": "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.20",
-  "download_url": "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.20/Local.Agent.Studio_0.8.20_x64-setup.exe",
-  "asset_name": "Local.Agent.Studio_0.8.20_x64-setup.exe",
-  "asset_size_mb": 33.61,
-  "published_at": "2026-12-01T03:49:00Z",
-  "release_notes": "Local Agent Studio v0.8.20: Multi-Host Compute Mode in Settings -> Users & Devices so you can choose one or multiple signed-in PCs as Compute Hosts (first PC signed in defaults to Host ON; additional PCs default to Client Only OFF until enabled), sharing all active hosts' GPUs, NPUs, and local GGUF models over zero-firewall outbound tunnels with clear Host: <Device Name> badges across Local GPUs, NPU & Voice, and the Chat Composer model picker (while strictly hiding non-host devices), plus updated v0.8.20 assistant help docs."
+  "version": "0.8.21",
+  "release_url": "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.21",
+  "download_url": "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.21/Local.Agent.Studio_0.8.21_x64-setup.exe",
+  "asset_name": "Local.Agent.Studio_0.8.21_x64-setup.exe",
+  "asset_size_mb": 33.67,
+  "published_at": "2026-12-01T04:05:00Z",
+  "release_notes": "Local Agent Studio v0.8.21: Dual-route sign-in across Desktop (Local Host), Desktop (Connect to Remote PC), and Web/Mobile browsers — users can now create password-protected Local Accounts (salted 210k-iteration PBKDF2-HMAC-SHA256 stored encrypted via Windows DPAPI with brute-force rate limiting) and sign in with Username & Password alongside GitHub OAuth Device Flow and 1-Tap QR pairing, plus full account management (create, reset password, delete) in Settings -> Users & Devices and updated v0.8.21 assistant help docs."
 }
