@@ -1,9 +1,9 @@
 {
-  "version": "0.8.19",
-  "release_url": "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.19",
-  "download_url": "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.19/Local.Agent.Studio_0.8.19_x64-setup.exe",
-  "asset_name": "Local.Agent.Studio_0.8.19_x64-setup.exe",
-  "asset_size_mb": 33.34,
-  "published_at": "2026-12-01T03:27:00Z",
-  "release_notes": "Local Agent Studio v0.8.19: explicit Desktop App Sign-In screen on first launch (never auto-signed-in from GitHub CLI or Windows USERNAME) using built-in GitHub Device Flow or explicit Offline Local Profile, plus Connect-to-Remote-PC mode to pair a secondary Windows desktop app directly to another host PC via Host URL, pasted 1-Tap Pairing Link, GitHub login, or 6-digit code with DPAPI-encrypted 30-day sessions, live SSE relay, offline/reconnecting banner, sidebar Sign Out / Switch Host, and updated v0.8.19 assistant help docs."
+  "version": "0.8.20",
+  "release_url": "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.20",
+  "download_url": "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.20/Local.Agent.Studio_0.8.20_x64-setup.exe",
+  "asset_name": "Local.Agent.Studio_0.8.20_x64-setup.exe",
+  "asset_size_mb": 33.61,
+  "published_at": "2026-12-01T03:49:00Z",
+  "release_notes": "Local Agent Studio v0.8.20: Multi-Host Compute Mode in Settings -> Users & Devices so you can choose one or multiple signed-in PCs as Compute Hosts (first PC signed in defaults to Host ON; additional PCs default to Client Only OFF until enabled), sharing all active hosts' GPUs, NPUs, and local GGUF models over zero-firewall outbound tunnels with clear Host: <Device Name> badges across Local GPUs, NPU & Voice, and the Chat Composer model picker (while strictly hiding non-host devices), plus updated v0.8.20 assistant help docs."
 }

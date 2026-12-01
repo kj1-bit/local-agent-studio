@@ -9,7 +9,7 @@
 
 ## Key Capabilities
 
-- **Zero-Prerequisite Windows Installer:** Single lightweight Windows x64 installer (33.34 MiB) with no Node.js, Python, `uv`, or Docker required. Built-in updater checks for app and local compute runtime updates automatically (with configurable Stable/Latest runtime update cadence) without API rate limits.
+- **Zero-Prerequisite Windows Installer:** Single lightweight Windows x64 installer (33.61 MiB) with no Node.js, Python, `uv`, or Docker required. Built-in updater checks for app and local compute runtime updates automatically (with configurable Stable/Latest runtime update cadence) without API rate limits.
 - **Native Multi-GPU & Intel AI Boost NPU Local Inference:** Automatically detects integrated and discrete GPUs (Vulkan, AMD ROCm/HIP, NVIDIA CUDA) and Intel NPU (OpenVINO), with per-GPU memory guardrails, VRAM/shared-memory watchdog, concurrency auto-benchmarking, per-GPU child context caps, and **On-Demand NPU Loading with Idle Auto-Unload**.
 - **Built-In Release-Synced Assistant Help (`lookup_app_help`):** Chat models—including local NPU `Qwen3-8B`—can look up exact, version-matched instructions and troubleshooting steps from an embedded manual on demand without bloating their context window.
 - **Queued Messages & Hardened Stop Cancellation:** Send follow-up prompts while a model is replying to queue them per conversation (edit inline, delete, clear all, send now when paused after Stop, or auto-drain on warm KV cache), backed by instant multi-run Stop cancellation and cross-device active-run sync.
@@ -18,7 +18,7 @@
 - **Project Brain Code Graph:** Instant local symbol, import, and subsystem indexing (SQLite FTS5) with optional NPU semantic embeddings so agents jump straight to relevant code instead of reading entire repositories.
 - **Cloud & Hybrid Providers:** Connect OpenAI, Anthropic, Gemini, OpenRouter, Ollama, LM Studio, or any OpenAI-compatible endpoint—with Windows DPAPI encryption for API keys at rest. Mix a cloud planner with local GPU coding children to cut API bills.
 - **Permission-Based Crash & Bug Reporting:** Captures local diagnostics with automatic redaction of user paths, tokens, and API keys; nothing is ever sent automatically without your review and click.
-- **Explicit Desktop Sign-In & Multi-PC Remote Client Mode:** First launch requires explicit user sign-in—never pulling credentials from GitHub CLI or Windows `USERNAME`. Sign in with built-in **GitHub Device Flow** (or an explicit Offline Local Profile) to run **This PC (Local Host)**, or pick **Connect to Remote PC** to pair a secondary Windows desktop app directly to your main host PC via Host URL, pasted 1-Tap Pairing Link, GitHub login, or 6-digit pairing code.
+- **Explicit Desktop Sign-In & Multi-Host Compute Mode:** First launch requires explicit user sign-in—never pulling credentials from GitHub CLI or Windows `USERNAME`. Sign in with built-in **GitHub Device Flow** (or an explicit Offline Local Profile) to run **This PC (Local Host)**, or pick **Connect to Remote PC** to pair a secondary Windows desktop app to your host PC. In **Settings → Users & Devices → Compute Host Mode**, toggle **Host Mode ON** on one or multiple signed-in PCs to share all of their GPUs, NPUs, and local GGUF models over zero-firewall outbound tunnels—every available GPU, NPU, and model displays a clear **`Host: <Device Name>`** badge, while non-host devices stay hidden.
 - **Secure Optional LAN / Tailscale Remote Access & Mobile Web UI:** Disabled by default. Configure **Trusted Custom Domains** in **Settings → Memory & Network**, then enable built-in **Sign in with GitHub** (deny-by-default username allowlist) or generate scannable single-use 3-minute **1-Tap QR Pairing** codes in **Settings → Users & Devices**. Verified remote browser and desktop client sessions persist encrypted via Windows DPAPI for 30 days (rolling), adapt automatically to mobile with a live offline/reconnecting banner, and **Kick from App** terminates active sessions and streams immediately.
 
 ---
@@ -106,7 +106,7 @@ Running **Speech-to-Text**, **Text-to-Speech**, and **Semantic Embeddings** simu
 
 | Metric | Measured Result |
 | :--- | :--- |
-| **Windows x64 NSIS Installer Size** | **33.34 MiB** (zero Node.js, Python, `uv`, or Docker prerequisites) |
+| **Windows x64 NSIS Installer Size** | **33.61 MiB** (zero Node.js, Python, `uv`, or Docker prerequisites) |
 | **Idle Desktop Memory (`las-desktop.exe`)** | **35.1–40.5 MB RAM** (`0` background `llama-server` or `ovms` processes) |
 | **Backend Cold Start to `/api/health`** | **199 ms** |
 | **Project Brain Indexing (25 files, 162 symbols)** | **119–125 ms** |
