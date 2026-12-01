@@ -1,9 +1,9 @@
 {
-  "version": "0.8.24",
-  "release_url": "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.24",
-  "download_url": "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.24/Local.Agent.Studio_0.8.24_x64-setup.exe",
-  "asset_name": "Local.Agent.Studio_0.8.24_x64-setup.exe",
-  "asset_size_mb": 33.66,
-  "published_at": "2026-12-01T04:59:00Z",
-  "release_notes": "Local Agent Studio v0.8.24: Seamless in-place app updates with automatic restart (/P /UPDATE /R) — in-app updates no longer show any uninstall or install wizard prompts; Local Agent Studio closes cleanly, swaps the app in place while preserving all conversations, settings, secrets, and worktrees, and restarts automatically."
+  "version": "0.8.25",
+  "release_url": "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.25",
+  "download_url": "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.25/Local.Agent.Studio_0.8.25_x64-setup.exe",
+  "asset_name": "Local.Agent.Studio_0.8.25_x64-setup.exe",
+  "asset_size_mb": 33.84,
+  "published_at": "2026-12-01T05:20:00Z",
+  "release_notes": "Local Agent Studio v0.8.25: Auto-Compact & Click-to-Compact Long Chats — automatically compacts conversations before context runs out (~78% of the active model's context window, or 2,800 tokens on Intel NPU) into a high-fidelity structured summary checkpoint preserving goals, decisions, files, symbols, and current state; click the slim 3-color Context Fill Bar under the chat input anytime to inspect Compacted/Input/Output tokens and click 'Compact Chat Now' manually, with full scrollback preserved above expandable inline Compacted summary cards."
 }
