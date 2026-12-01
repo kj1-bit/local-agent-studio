@@ -1,9 +1,9 @@
 {
-  "version": "0.8.22",
-  "release_url": "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.22",
-  "download_url": "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.22/Local.Agent.Studio_0.8.22_x64-setup.exe",
-  "asset_name": "Local.Agent.Studio_0.8.22_x64-setup.exe",
-  "asset_size_mb": 33.67,
-  "published_at": "2026-12-01T04:31:00Z",
-  "release_notes": "Local Agent Studio v0.8.22: Unified 2-option login screen everywhere (1. Sign in with GitHub, 2. Sign in with Local Account) across fresh app installs, signed-out desktop apps, and web/mobile browsers; optional app-only Host URL handshake input backed by a 1-click copyable Host Connection URL (zero secrets) in Settings -> Users & Devices; automatic remote session revocation when resetting a Local Account password or deleting a Local Account; and updated v0.8.22 assistant help docs."
+  "version": "0.8.23",
+  "release_url": "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.23",
+  "download_url": "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.23/Local.Agent.Studio_0.8.23_x64-setup.exe",
+  "asset_name": "Local.Agent.Studio_0.8.23_x64-setup.exe",
+  "asset_size_mb": 33.65,
+  "published_at": "2026-12-01T04:47:00Z",
+  "release_notes": "Local Agent Studio v0.8.23: Fixes clicking 'Open github.com/login/device' (and all external Release/LM Studio/Bug Report links) inside the Windows Tauri desktop app by routing through a validated Rust open_external_url command that launches your system default browser directly, plus cache-busting latest.json update checks so new releases appear immediately."
 }
