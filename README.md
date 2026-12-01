@@ -9,7 +9,7 @@
 
 ## Key Capabilities
 
-- **Zero-Prerequisite Windows Installer:** Single lightweight Windows x64 installer (33.65 MiB) with no Node.js, Python, `uv`, or Docker required. Built-in updater checks for app and local compute runtime updates automatically (with configurable Stable/Latest runtime update cadence) without API rate limits.
+- **Zero-Prerequisite Windows Installer:** Single lightweight Windows x64 installer (33.66 MiB) with no Node.js, Python, `uv`, or Docker required. Built-in updater performs seamless in-place updates with automatic restart (no uninstall prompts) and checks for local compute runtime updates automatically without API rate limits.
 - **Native Multi-GPU & Intel AI Boost NPU Local Inference:** Automatically detects integrated and discrete GPUs (Vulkan, AMD ROCm/HIP, NVIDIA CUDA) and Intel NPU (OpenVINO), with per-GPU memory guardrails, VRAM/shared-memory watchdog, concurrency auto-benchmarking, per-GPU child context caps, and **On-Demand NPU Loading with Idle Auto-Unload**.
 - **Built-In Release-Synced Assistant Help (`lookup_app_help`):** Chat models—including local NPU `Qwen3-8B`—can look up exact, version-matched instructions and troubleshooting steps from an embedded manual on demand without bloating their context window.
 - **Queued Messages & Hardened Stop Cancellation:** Send follow-up prompts while a model is replying to queue them per conversation (edit inline, delete, clear all, send now when paused after Stop, or auto-drain on warm KV cache), backed by instant multi-run Stop cancellation and cross-device active-run sync.
@@ -106,7 +106,7 @@ Running **Speech-to-Text**, **Text-to-Speech**, and **Semantic Embeddings** simu
 
 | Metric | Measured Result |
 | :--- | :--- |
-| **Windows x64 NSIS Installer Size** | **33.65 MiB** (zero Node.js, Python, `uv`, or Docker prerequisites) |
+| **Windows x64 NSIS Installer Size** | **33.66 MiB** (zero Node.js, Python, `uv`, or Docker prerequisites) |
 | **Idle Desktop Memory (`las-desktop.exe`)** | **35.1–40.5 MB RAM** (`0` background `llama-server` or `ovms` processes) |
 | **Backend Cold Start to `/api/health`** | **199 ms** |
 | **Project Brain Indexing (25 files, 162 symbols)** | **119–125 ms** |
