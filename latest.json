@@ -1,9 +1,9 @@
 {
-  "version": "0.8.29",
-  "release_url": "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.29",
-  "download_url": "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.29/Local.Agent.Studio_0.8.29_x64-setup.exe",
-  "asset_name": "Local.Agent.Studio_0.8.29_x64-setup.exe",
-  "asset_size_mb": 34.35,
-  "published_at": "2026-12-02T00:08:49Z",
-  "release_notes": "Local Agent Studio v0.8.29: Universal multi-host hardware-matched compute runtime updates across all online Compute Host PCs (no RDP required). Each Host PC detects its own GPUs/NPU via Windows DXGI + dynamic nvcuda.dll driver checks and updates only its required runtimes (e.g. CUDA only with auto-cached cudart DLLs on an NVIDIA RTX 5090 host, and Vulkan/ROCm/Intel NPU on an Arc/Radeon/NPU host), fixes USB Input Device false-positive NPU detection, and adds per-host & Update All Hosts controls plus universal Keep Me Up To Date support."
+    "version":  "0.8.30",
+    "release_url":  "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.30",
+    "download_url":  "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.30/Local.Agent.Studio_0.8.30_x64-setup.exe",
+    "asset_name":  "Local.Agent.Studio_0.8.30_x64-setup.exe",
+    "asset_size_mb":  35.98,
+    "published_at":  "2026-12-02T04:16:40Z",
+    "release_notes":  "Local Agent Studio v0.8.30: Opt-in Isolated Windows Sandbox VM Computer Use \u0026 Guest-Side MCP (strictly hidden and locked down by default with Air-Gapped networking, fail-closed LAN firewall, Step-by-Step Approval, One-Way Host-Quarantined SHA-256 Airlock, and separated Sandbox Projects/Chats), optional Distributed Remote VM Sandbox Hosts with dual opt-in and security notice modal, Yes/No confirmation dialogs for Sign Out and Host PC switching, and Ministral-3/Gemma-3 multimodal screenshot turn formatting fix."
 }
