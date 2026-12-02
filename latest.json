@@ -1,9 +1,9 @@
 {
-    "version":  "0.8.30",
-    "release_url":  "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.30",
-    "download_url":  "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.30/Local.Agent.Studio_0.8.30_x64-setup.exe",
-    "asset_name":  "Local.Agent.Studio_0.8.30_x64-setup.exe",
-    "asset_size_mb":  35.98,
-    "published_at":  "2026-12-02T04:16:40Z",
-    "release_notes":  "Local Agent Studio v0.8.30: Opt-in Isolated Windows Sandbox VM Computer Use \u0026 Guest-Side MCP (strictly hidden and locked down by default with Air-Gapped networking, fail-closed LAN firewall, Step-by-Step Approval, One-Way Host-Quarantined SHA-256 Airlock, and separated Sandbox Projects/Chats), optional Distributed Remote VM Sandbox Hosts with dual opt-in and security notice modal, Yes/No confirmation dialogs for Sign Out and Host PC switching, and Ministral-3/Gemma-3 multimodal screenshot turn formatting fix."
+    "version":  "0.8.31",
+    "release_url":  "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.31",
+    "download_url":  "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.31/Local.Agent.Studio_0.8.31_x64-setup.exe",
+    "asset_name":  "Local.Agent.Studio_0.8.31_x64-setup.exe",
+    "asset_size_mb":  36.22,
+    "published_at":  "2026-12-02T05:12:35Z",
+    "release_notes":  "Local Agent Studio v0.8.31: Mandatory End-to-End HTTPS (TLS 1.3) for all inter-app, compute cluster, and Remote VM Sandbox connections — seamless standard CA-verified HTTPS for custom website domains \u0026 Tailscale (including chained proxies and RFC 7239 Forwarded), built-in DPAPI ECDSA P-256 TLS 1.3 with SHA-256 certificate pinning (#tls=) for direct LAN, server \u0026 client blocking of plain http:// remote traffic, and updated UI \u0026 documentation."
 }
