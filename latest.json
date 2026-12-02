@@ -1,9 +1,9 @@
 {
-    "version":  "0.8.32",
-    "release_url":  "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.32",
-    "download_url":  "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.32/Local.Agent.Studio_0.8.32_x64-setup.exe",
-    "asset_name":  "Local.Agent.Studio_0.8.32_x64-setup.exe",
-    "asset_size_mb":  36.77,
-    "published_at":  "2026-12-02T19:33:23Z",
-    "release_notes":  "Local Agent Studio v0.8.32: Compressed Local Trace \u0026 Training Cache (\u003cmodel\u003e/{input,thinking,output} gzip + streaming .jsonl.gz export, automatic secret scrubbing, strict ToS enforcement allowing local open-weights \u0026 allowlisted OpenRouter open-weights models while blocking proprietary cloud providers, opt-in Windows Sandbox VM caching OFF by default) + Windows 11 24H2 Windows Sandbox live-VM fixes (static-CRT guest agent, authenticated wsb.exe lifecycle, \u003cvGPU\u003eDisable\u003c/vGPU\u003e hardware lockdown, Mode 2 LAN/Tailscale firewall fix, and 50x faster Plan9 slot IPC)."
+    "version":  "0.8.33",
+    "release_url":  "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.33",
+    "download_url":  "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.33/Local.Agent.Studio_0.8.33_x64-setup.exe",
+    "asset_name":  "Local.Agent.Studio_0.8.33_x64-setup.exe",
+    "asset_size_mb":  36.76,
+    "published_at":  "2026-12-02T20:57:41Z",
+    "release_notes":  "Local Agent Studio v0.8.33: 20-30x faster long-context local GPU prefill (per-slot Flash Attention --ubatch-size 512 / --batch-size 2048 instead of 16 at \u003e=256k), 16x finer hybrid SWA/ShortConv/SSM context checkpoints (LLAMA_ARG_CHECKPOINT_MIN_SPACING_NT=512), text-only VM /props vision detection eliminating per-turn screenshot KV invalidation, hysteresis batch vision pruning, explicit cache_prompt + in-flight reasoning_content KV preservation on managed loopback llama-server GPUs, and deterministic Guest MCP tool ordering."
 }
