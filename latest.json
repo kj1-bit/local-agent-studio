@@ -1,9 +1,9 @@
 {
-    "version":  "0.8.34",
-    "release_url":  "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.34",
-    "download_url":  "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.34/Local.Agent.Studio_0.8.34_x64-setup.exe",
-    "asset_name":  "Local.Agent.Studio_0.8.34_x64-setup.exe",
-    "asset_size_mb":  37.1,
-    "published_at":  "2026-12-03T00:21:39Z",
-    "release_notes":  "Local Agent Studio v0.8.34: dedicated Sandbox Agents settings menu, 4 confined VM child presets, parallel VM child waves (vm_launch_child_session + vm_wait_for_children), 11 new built-in guest VM workspace/GUI/process tools, VM Child Model picker, orphaned Windows Sandbox launch reclamation + unrunning-VM chat guard, zero-crash Host PC browser upgrades, and live multi-GPU Vulkan/ROCm/CUDA hardware identity mapping (fixing Arc 140T \u003c-\u003e RX 9070 XT order flips)."
+    "version":  "0.8.35",
+    "release_url":  "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.35",
+    "download_url":  "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.35/Local.Agent.Studio_0.8.35_x64-setup.exe",
+    "asset_name":  "Local.Agent.Studio_0.8.35_x64-setup.exe",
+    "asset_size_mb":  37.28,
+    "published_at":  "2026-12-03T03:27:38Z",
+    "release_notes":  "Local Agent Studio v0.8.35: host-authoritative cross-session queued message sync (live across Desktop apps \u0026 Web browsers with SQLite persistence, single-flight host auto-drainer, and strict RBAC), VM Sandbox child preset live step-approval inheritance (with v3-\u003ev4 preset migration), and Windows Commit/Pagefile Watchdog cliff guard + tiered llama-server cache/checkpoint memory caps + Commit UI alert meter."
 }
