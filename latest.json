@@ -1,9 +1,9 @@
 {
-    "version":  "0.8.33",
-    "release_url":  "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.33",
-    "download_url":  "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.33/Local.Agent.Studio_0.8.33_x64-setup.exe",
-    "asset_name":  "Local.Agent.Studio_0.8.33_x64-setup.exe",
-    "asset_size_mb":  36.76,
-    "published_at":  "2026-12-02T20:57:41Z",
-    "release_notes":  "Local Agent Studio v0.8.33: 20-30x faster long-context local GPU prefill (per-slot Flash Attention --ubatch-size 512 / --batch-size 2048 instead of 16 at \u003e=256k), 16x finer hybrid SWA/ShortConv/SSM context checkpoints (LLAMA_ARG_CHECKPOINT_MIN_SPACING_NT=512), text-only VM /props vision detection eliminating per-turn screenshot KV invalidation, hysteresis batch vision pruning, explicit cache_prompt + in-flight reasoning_content KV preservation on managed loopback llama-server GPUs, and deterministic Guest MCP tool ordering."
+    "version":  "0.8.34",
+    "release_url":  "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.34",
+    "download_url":  "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.34/Local.Agent.Studio_0.8.34_x64-setup.exe",
+    "asset_name":  "Local.Agent.Studio_0.8.34_x64-setup.exe",
+    "asset_size_mb":  37.1,
+    "published_at":  "2026-12-03T00:21:39Z",
+    "release_notes":  "Local Agent Studio v0.8.34: dedicated Sandbox Agents settings menu, 4 confined VM child presets, parallel VM child waves (vm_launch_child_session + vm_wait_for_children), 11 new built-in guest VM workspace/GUI/process tools, VM Child Model picker, orphaned Windows Sandbox launch reclamation + unrunning-VM chat guard, zero-crash Host PC browser upgrades, and live multi-GPU Vulkan/ROCm/CUDA hardware identity mapping (fixing Arc 140T \u003c-\u003e RX 9070 XT order flips)."
 }
