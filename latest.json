@@ -1,9 +1,9 @@
 {
-    "version":  "0.8.37",
-    "release_url":  "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.37",
-    "download_url":  "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.37/Local.Agent.Studio_0.8.37_x64-setup.exe",
-    "asset_name":  "Local.Agent.Studio_0.8.37_x64-setup.exe",
-    "asset_size_mb":  37.39,
-    "published_at":  "2026-12-04T00:33:21Z",
-    "release_notes":  "Local Agent Studio v0.8.37: Live Inference Scheduler Max Request Duration, Stall Timeout \u0026 full policy controls (desktop + mobile), 5 core settings fixes (40k auto-compaction cap v4-\u003ev5 migration to Auto 78%, inline Provider \u0026 MCP editing with LAN/Tailscale private-network toggle \u0026 post-commit DPAPI safety, Remote GPU Child Max Context + preset preservation, collaborator RBAC lock, read-only Coordinator badges), full GPU/NPU/Network/Identity controls \u0026 1-Tap offline QR pairing, plus v0.8.36 Gemini 4/OpenRouter reasoning \u0026 ToS-compliant child trace caching."
+    "version":  "0.8.38",
+    "release_url":  "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.38",
+    "download_url":  "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.38/Local.Agent.Studio_0.8.38_x64-setup.exe",
+    "asset_name":  "Local.Agent.Studio_0.8.38_x64-setup.exe",
+    "asset_size_mb":  37.92,
+    "published_at":  "2026-12-04T23:50:01Z",
+    "release_notes":  "Local Agent Studio v0.8.38: Parent child-session archiving (archive_child_session / vm_archive_child_session) preserving transcripts with clean+merged worktree cleanup, per-project Archived (N) toggle \u0026 amber sidebar/banner flags; Project Brain 5-color Git lifecycle flags \u0026 Owner-only automatic Private GitHub repo creation; Dynamic MoE VRAM expert caching (llama.cpp b12977+) \u0026 Qwen4-35B-A3B offload + auto thinking discovery; Owner-only Antigravity CLI/ACP harness; message timestamps \u0026 live turn timers; Tailscale/LAN trace cache diagnostics."
 }
