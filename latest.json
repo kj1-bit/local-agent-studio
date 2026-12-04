@@ -1,9 +1,9 @@
 {
-    "version":  "0.8.35",
-    "release_url":  "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.35",
-    "download_url":  "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.35/Local.Agent.Studio_0.8.35_x64-setup.exe",
-    "asset_name":  "Local.Agent.Studio_0.8.35_x64-setup.exe",
-    "asset_size_mb":  37.28,
-    "published_at":  "2026-12-03T03:27:38Z",
-    "release_notes":  "Local Agent Studio v0.8.35: host-authoritative cross-session queued message sync (live across Desktop apps \u0026 Web browsers with SQLite persistence, single-flight host auto-drainer, and strict RBAC), VM Sandbox child preset live step-approval inheritance (with v3-\u003ev4 preset migration), and Windows Commit/Pagefile Watchdog cliff guard + tiered llama-server cache/checkpoint memory caps + Commit UI alert meter."
+    "version":  "0.8.37",
+    "release_url":  "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.37",
+    "download_url":  "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.37/Local.Agent.Studio_0.8.37_x64-setup.exe",
+    "asset_name":  "Local.Agent.Studio_0.8.37_x64-setup.exe",
+    "asset_size_mb":  37.39,
+    "published_at":  "2026-12-04T00:33:21Z",
+    "release_notes":  "Local Agent Studio v0.8.37: Live Inference Scheduler Max Request Duration, Stall Timeout \u0026 full policy controls (desktop + mobile), 5 core settings fixes (40k auto-compaction cap v4-\u003ev5 migration to Auto 78%, inline Provider \u0026 MCP editing with LAN/Tailscale private-network toggle \u0026 post-commit DPAPI safety, Remote GPU Child Max Context + preset preservation, collaborator RBAC lock, read-only Coordinator badges), full GPU/NPU/Network/Identity controls \u0026 1-Tap offline QR pairing, plus v0.8.36 Gemini 4/OpenRouter reasoning \u0026 ToS-compliant child trace caching."
 }
