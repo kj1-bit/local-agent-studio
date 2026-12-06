@@ -1,9 +1,9 @@
 {
-    "version":  "0.8.38",
-    "release_url":  "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.38",
-    "download_url":  "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.38/Local.Agent.Studio_0.8.38_x64-setup.exe",
-    "asset_name":  "Local.Agent.Studio_0.8.38_x64-setup.exe",
-    "asset_size_mb":  37.92,
-    "published_at":  "2026-12-04T23:50:01Z",
-    "release_notes":  "Local Agent Studio v0.8.38: Parent child-session archiving (archive_child_session / vm_archive_child_session) preserving transcripts with clean+merged worktree cleanup, per-project Archived (N) toggle \u0026 amber sidebar/banner flags; Project Brain 5-color Git lifecycle flags \u0026 Owner-only automatic Private GitHub repo creation; Dynamic MoE VRAM expert caching (llama.cpp b12977+) \u0026 Qwen4-35B-A3B offload + auto thinking discovery; Owner-only Antigravity CLI/ACP harness; message timestamps \u0026 live turn timers; Tailscale/LAN trace cache diagnostics."
+    "version":  "0.8.39",
+    "release_url":  "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.39",
+    "download_url":  "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.39/Local.Agent.Studio_0.8.39_x64-setup.exe",
+    "asset_name":  "Local.Agent.Studio_0.8.39_x64-setup.exe",
+    "asset_size_mb":  38,
+    "published_at":  "2026-12-06T18:07:19Z",
+    "release_notes":  "Local Agent Studio v0.8.39: Main-v3 workspace redesign across Dark, Midnight Blue \u0026 Light themes; isolated native WebView2 embedded Browser tile with drag-resizable side tiles \u0026 locked 620px chat width; sandboxed Workspace Terminal; simplified Project Brain Mind Map \u0026 Full-Screen mode; Common Tool Presets, expanded agent max_steps, \u0026 Popular MCP Directory; 28.2% smaller codebase \u0026 33.9% faster UI interactions."
 }
