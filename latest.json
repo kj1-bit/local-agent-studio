@@ -1,9 +1,9 @@
 {
-    "version":  "0.8.40",
-    "release_url":  "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.40",
-    "download_url":  "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.40/Local.Agent.Studio_0.8.40_x64-setup.exe",
-    "asset_name":  "Local.Agent.Studio_0.8.40_x64-setup.exe",
+    "version":  "0.8.41",
+    "release_url":  "https://github.com/kj1-bit/local-agent-studio/releases/tag/v0.8.41",
+    "download_url":  "https://github.com/kj1-bit/local-agent-studio/releases/download/v0.8.41/Local.Agent.Studio_0.8.41_x64-setup.exe",
+    "asset_name":  "Local.Agent.Studio_0.8.41_x64-setup.exe",
     "asset_size_mb":  40,
-    "published_at":  "2026-12-17T18:00:39Z",
-    "release_notes":  "Local Agent Studio v0.8.40: NIST FIPS 203/204 Post-Quantum Cryptography (TLS 1.3 X25519MLKEM768 with TLS 1.2 hard-disabled, hybrid Ed25519 + ML-DSA-65 signed PKCE SSO \u0026 release checks, Argon2id auth, DPAPI secrets); 4 Computer Use Agent Presets (Desktop GUI, Web Research, Coding + Verification, Read-Only Observer) with vision gating \u0026 Airlock approvals; Shared 1-Click LAS Family App Switcher; 4-theme parity \u0026 UI/UX clarity overhaul."
+    "published_at":  "2026-12-18T02:13:07Z",
+    "release_notes":  "Local Agent Studio v0.8.41: Fixes interactive cross-app PKCE SSO consent approval (Referrer-Policy same-origin, form-urlencoded CSRF validation, and validated companion CSP form-action) so LAS Model Gym and DataBrokerShield sign in smoothly on loopback and custom domains."
 }
